@@ -169,7 +169,7 @@ export default function Application() {
                   <h3 className="text-lg font-semibold text-gray-800 mb-4">
                     IDS 파일 업로드
                   </h3>
-                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 hover:border-gray-400 transition-colors">
+                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 hover:border-gray-400 transition-colors min-h-44 flex items-center justify-center">
                     <input
                       type="file"
                       accept=".ids"
@@ -190,7 +190,7 @@ export default function Application() {
                         여기에 IDS 파일을 올려주세요
                       </p>
                       {file && (
-                        <p className="text-sm text-green-600 mt-2 font-medium">
+                        <p className="text-sm text-blue-600 mt-2 font-medium">
                           선택된 파일: {file.name}
                         </p>
                       )}
@@ -203,7 +203,7 @@ export default function Application() {
               <div className="flex flex-col items-center">
                 <div className="relative">
                   {isConverting ? (
-                    <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-green-600"></div>
+                    <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-blue-600"></div>
                   ) : (
                     <div className="flex space-x-2">
                       <div className="w-4 h-4 bg-gray-300 rounded-full"></div>
@@ -223,52 +223,53 @@ export default function Application() {
                   <h3 className="text-lg font-semibold text-gray-800 mb-4">
                     Blender 플러그인 다운로드
                   </h3>
-                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-8">
-                    <div className="text-gray-500 mb-2">
-                      <svg className="mx-auto h-12 w-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                      </svg>
-                    </div>
-                    <p className="text-sm text-gray-600 mb-4">
-                    {convertedFile ? '변환이 완료되었습니다!' : '변환이 완료되면 ZIP 파일이 다운 됩니다.'}
-                    </p>
+                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 min-h-44 flex items-center justify-center">
                     {convertedFile ? (
-                      <button
-                        onClick={downloadConvertedFile}
-                        className="bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition-colors"
-                      >
-                        Blender 플러그인 다운로드
-                      </button>
+                      <div className="space-y-2">
+                        <p className="text-xs text-blue-600 font-medium">
+                          {convertedFileName}
+                        </p>
+                        <button
+                          onClick={downloadConvertedFile}
+                          className="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors"
+                        >
+                          Blender 플러그인 다운로드
+                        </button>
+                      </div>
                     ) : (
-                      <button
-                        disabled
-                        className="bg-gray-400 text-white py-2 px-4 rounded-md cursor-not-allowed"
-                      >
-                        변환 대기 중
-                      </button>
+                      <div>
+                        <div className="text-gray-500 mb-2">
+                          <svg className="mx-auto h-12 w-12" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                            <path d="M24 20v12m0 0l-6-6m6 6l6-6m4 16H14a4 4 0 01-4-4V10a4 4 0 014-4h11.172a2 2 0 011.414.586l10.828 10.828a2 2 0 01.586 1.414V38a4 4 0 01-4 4z" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </div>
+                        <p className="text-sm text-gray-600">
+                          변환이 완료되면 ZIP 파일이 다운 됩니다.
+                        </p>
+                      </div>
                     )}
                   </div>
                 </div>
               </div>
             </div>
 
+            {/* 메시지 표시 영역 */}
+            {message && (
+              <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-md">
+                <p className="text-blue-800 text-center">{message}</p>
+              </div>
+            )}
+
             {/* 변환 시작 버튼 */}
             <div className="mt-8 text-center">
               <button
                 onClick={handleSubmit}
                 disabled={!file || isUploading}
-                className="bg-green-600 text-white py-3 px-8 rounded-md hover:bg-green-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors text-lg font-medium"
+                className="bg-blue-600 text-white py-3 px-8 rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors text-lg font-medium"
               >
                 {isUploading ? '변환 중...' : '변환 시작'}
               </button>
             </div>
-
-            {/* 메시지 표시 영역 */}
-            {message && (
-              <div className="mt-6 p-4 bg-green-50 border border-green-200 rounded-md">
-                <p className="text-green-800 text-center">{message}</p>
-              </div>
-            )}
           </div>
 
           {/* PDF 가이드 다운로드 섹션 */}

@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import Head from 'next/head'
 import Link from 'next/link'
+import type * as OBCTypes from '@thatopen/components'
 
 export default function Review() {
   const [bimFile, setBimFile] = useState<File | null>(null)
@@ -151,6 +152,8 @@ export default function Review() {
           }
         }, 2000)
       })
+
+      await highlightEntities([])
     } catch (error) {
       console.error('검토 오류:', error)
       setMessage(`검토 중 오류가 발생했습니다: ${error instanceof Error ? error.message : '알 수 없는 오류'}`)
@@ -214,19 +217,18 @@ export default function Review() {
             </p>
           </div>
 
-          {/* 메인 검토 인터페이스 */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* 왼쪽: 파일 업로드 및 실행 */}
-            <div className="lg:col-span-1">
-              <div className="bg-white rounded-lg shadow-md p-6">
-                <h3 className="text-lg font-semibold text-gray-800 mb-6">파일 업로드</h3>
+          <div className="space-y-6">
+            {/* 1행: 파일 업로드 */}
+            <section className="bg-white rounded-lg shadow-md p-6">
+              <h3 className="text-lg font-semibold text-gray-800 mb-6">파일 업로드</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* BIM 파일 업로드 */}
-                <div className="mb-6">
+                <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     BIM 파일 업로드
                   </label>
                   <p className="text-xs text-gray-500 mb-3">검토 대상 건축물 BIM 파일 (IFC 또는 Fragments)</p>
-                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 hover:border-gray-400 transition-colors">
+                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 hover:border-gray-400 transition-colors min-h-44 flex items-center justify-center">
                     <input
                       type="file"
                       accept=".ifc"
@@ -249,13 +251,14 @@ export default function Review() {
                     </label>
                   </div>
                 </div>
+
                 {/* IDS 파일 업로드 */}
-                <div className="mb-6">
+                <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     IDS 파일 업로드
                   </label>
                   <p className="text-xs text-gray-500 mb-3">검토할 건축설계기준 IDS파일</p>
-                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 hover:border-gray-400 transition-colors">
+                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 hover:border-gray-400 transition-colors min-h-44 flex items-center justify-center">
                     <input
                       type="file"
                       accept=".ids"
@@ -277,7 +280,10 @@ export default function Review() {
                     </label>
                   </div>
                 </div>
-                {/* 검토 실행 버튼 */}
+              </div>
+
+              {/* 검토 실행 버튼 */}
+              <div className="mt-8">
                 <button
                   onClick={handleSubmit}
                   disabled={!bimFile || !idsFile || isUploading}
@@ -285,14 +291,13 @@ export default function Review() {
                 >
                   {isUploading ? '검토 중...' : '기준 검토 실행'}
                 </button>
-                {/* 메시지 표시 */}
                 {message && (
                   <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-md">
                     <p className="text-blue-800 text-sm">{message}</p>
                   </div>
                 )}
               </div>
-            </div>
+            </section>
 
             {/* 오른쪽: 검토 결과 */}
             <div className="lg:col-span-2">

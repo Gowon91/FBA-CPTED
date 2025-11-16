@@ -16,7 +16,7 @@ export default function Home() {
             BIM 건축설계기준 검토 플랫폼
           </h1>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
             <Link href="/criteria" className="block">
               <div className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
                 <h2 className="text-xl font-semibold text-gray-800 mb-4">기준 제시</h2>
@@ -38,12 +38,12 @@ export default function Home() {
               </div>
             </Link>
 
-            <Link href="/ifc-test" className="block">
+            {/* <Link href="/ifc-test" className="block">
               <div className="bg-blue-50 rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow border-2 border-blue-200">
                 <h2 className="text-xl font-semibold text-blue-800 mb-4">IFC 뷰어 테스트</h2>
                 <p className="text-blue-600">ThatOpen Components를 사용한 IFC 3D 뷰어</p>
               </div>
-            </Link>
+            </Link> */}
           </div>
         </div>
       </main>

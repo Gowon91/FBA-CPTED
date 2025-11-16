@@ -285,7 +285,7 @@ export default function Criteria() {
                   <h3 className="text-lg font-semibold text-gray-800 mb-4">
                     IDS 매핑 테이블 엑셀 파일 업로드
                   </h3>
-                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 hover:border-gray-400 transition-colors">
+                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 hover:border-gray-400 transition-colors min-h-44 flex items-center justify-center">
                     <input
                       type="file"
                       accept=".xlsx,.xls"
@@ -339,34 +339,30 @@ export default function Criteria() {
                   <h3 className="text-lg font-semibold text-gray-800 mb-4">
                     IDS 파일 다운로드
                   </h3>
-                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-8">
-                    <div className="text-gray-500 mb-2">
-                      <svg className="mx-auto h-12 w-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                      </svg>
-                    </div>
-                    <p className="text-sm text-gray-600 mb-4">
-                      {convertedFile ? '변환이 완료되었습니다!' : '변환이 완료되면 IDS 파일이 다운 됩니다.'}
-                    </p>
+                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 min-h-44 flex items-center justify-center">
                     {convertedFile ? (
                       <div className="space-y-2">
-                        <p className="text-xs text-blue-600 font-medium">
-                          {convertedFileName}
-                        </p>
-                        <button
-                          onClick={downloadConvertedFile}
-                          className="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors"
-                        >
-                          IDS 파일 다운로드
-                        </button>
-                      </div>
-                    ) : (
+                      <p className="text-xs text-blue-600 font-medium">
+                        {convertedFileName}
+                      </p>
                       <button
-                        disabled
-                        className="bg-gray-400 text-white py-2 px-4 rounded-md cursor-not-allowed"
+                        onClick={downloadConvertedFile}
+                        className="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors"
                       >
-                        변환 대기 중
+                        IDS 파일 다운로드
                       </button>
+                    </div>
+                    ) : (
+                      <div>
+                        <div className="text-gray-500 mb-2">
+                          <svg className="mx-auto h-12 w-12" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                            <path d="M24 20v12m0 0l-6-6m6 6l6-6m4 16H14a4 4 0 01-4-4V10a4 4 0 014-4h11.172a2 2 0 011.414.586l10.828 10.828a2 2 0 01.586 1.414V38a4 4 0 01-4 4z" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </div>
+                        <p className="text-sm text-gray-600">
+                          변환이 완료되면 IDS 파일이 다운 됩니다.
+                        </p>
+                      </div>
                     )}
                   </div>
                 </div>
