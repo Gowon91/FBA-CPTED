@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import Head from 'next/head'
 import Link from 'next/link'
 import type * as OBCTypes from '@thatopen/components'
+import type * as FRAGSTypes from '@thatopen/fragments'
 
 export default function IFCTest() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -289,7 +290,7 @@ export default function IFCTest() {
       const THREE = await import("three");
       const FRAGS = await import("@thatopen/fragments");
 
-      const highlightMaterial: FRAGS.MaterialDefinition = {
+      const highlightMaterial: FRAGSTypes.MaterialDefinition = {
         color: new THREE.Color("gold"),
         renderedFaces: FRAGS.RenderedFaces.TWO,
         opacity: 1,
@@ -324,35 +325,37 @@ export default function IFCTest() {
       };
       
       const mouse = new THREE.Vector2();
-      containerRef.current.addEventListener("click", async (event) => {
-        mouse.x = event.clientX;
-        mouse.y = event.clientY;
-        const result = await model.raycast({
-          camera: worldRef.current.camera.three,
-          mouse,
-          dom: worldRef.current.renderer!.three.domElement!,
-        });
-        const promises = [];
-        if (result) {
-          promises.push(resetHighlight());
-          localId = result.localId;
-          onItemSelected();
-          promises.push(highlight());
-        } else {
-          promises.push(resetHighlight());
-          localId = null;
-          onItemDeselected();
-        }
-        promises.push(fragmentsRef.current.core.update(true));
-        Promise.all(promises);
+      if (containerRef.current) {
+        containerRef.current.addEventListener("click", async (event) => {
+          mouse.x = event.clientX;
+          mouse.y = event.clientY;
+          const result = await model.raycast({
+            camera: worldRef.current.camera.three,
+            mouse,
+            dom: worldRef.current.renderer!.three.domElement!,
+          });
+          const promises = [];
+          if (result) {
+            promises.push(resetHighlight());
+            localId = result.localId;
+            onItemSelected();
+            promises.push(highlight());
+          } else {
+            promises.push(resetHighlight());
+            localId = null;
+            onItemDeselected();
+          }
+          promises.push(fragmentsRef.current.core.update(true));
+          Promise.all(promises);
 
-        const attributes = await getAttributes(["Name"]);
-        console.log('attributes:', attributes);
-        const Name = attributes?.Name;
-        if (!(Name && "value" in Name)) return null;
-        const name = Name.value as "string";
-        console.log('name:', name);
-      });
+          const attributes = await getAttributes(["Name"]);
+          console.log('attributes:', attributes);
+          const Name = attributes?.Name;
+          if (!(Name && "value" in Name)) return null;
+          const name = Name.value as "string";
+          console.log('name:', name);
+        });
+      }
 
       const modelIds = [...fragmentsRef.current.list.keys()];
       console.log('모델 IDs:', modelIds);
